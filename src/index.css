@@ -2,77 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 262 100% 65%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 316 100% 65%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 262 100% 65%;
-    --radius: 0.75rem;
-    --surface: 240 10% 6%;
-    --success: 142 76% 36%;
-    --warning: 38 92% 50%;
-    --info: 199 89% 48%;
+:root {
+  /* Elegant Blue-Purple Color Palette */
+  --background: 220 23% 6%;      /* Deep charcoal */
+  --card: 220 23% 8%;            /* Slightly lighter charcoal */
+  --popover: 220 23% 10%;        /* Card background */
+  --primary: 199 89% 48%;        /* Ocean blue */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 262 100% 65%;     /* Elegant purple */
+  --secondary-foreground: 0 0% 98%;
+  --muted: 220 23% 15%;          /* Muted background */
+  --muted-foreground: 220 13% 65%;
+  --accent: 199 89% 48%;         /* Accent blue */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 23% 20%;         /* Subtle borders */
+  --input: 220 23% 15%;          /* Input backgrounds */
+  --ring: 199 89% 48%;           /* Focus rings */
+  --radius: 0.75rem;
+  --surface: 220 23% 12%;        /* Surface color */
+  
+  /* New Elegant Colors */
+  --success: 199 89% 48%;        /* Ocean blue */
+  --warning: 25 95% 53%;         /* Warm orange */
+  --info: 262 100% 65%;          /* Elegant purple */
+  
+  /* Custom Gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(199 89% 58%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(262 100% 65%) 0%, hsl(262 100% 75%) 100%);
+  --gradient-accent: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(262 100% 65%) 100%);
+  --gradient-surface: linear-gradient(135deg, hsl(220 23% 8%) 0%, hsl(220 23% 12%) 100%);
+  --gradient-hero: linear-gradient(135deg, hsl(220 23% 6%) 0%, hsl(220 23% 10%) 50%, hsl(220 23% 6%) 100%);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Enhanced Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(-1deg); }
+  75% { transform: translateY(-15px) rotate(0.5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.6);
+    transform: scale(1.05);
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@keyframes morphing-border {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
 }
 
-::-webkit-scrollbar-track {
-  background: hsl(var(--surface));
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted));
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
-}
-
-/* Custom animations */
-@keyframes fadeIn {
+@keyframes slide-up {
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -80,7 +92,7 @@
   }
 }
 
-@keyframes scaleIn {
+@keyframes fade-in-scale {
   from {
     opacity: 0;
     transform: scale(0.9);
@@ -91,51 +103,236 @@
   }
 }
 
-/* Kinetic gradient text effect */
-.kinetic-gradient-text {
-  background: linear-gradient(
-    45deg,
-    hsl(var(--primary)),
-    hsl(var(--secondary)),
-    hsl(var(--primary))
-  );
-  background-size: 200% 200%;
-  animation: gradientShift 3s ease infinite;
+/* Natural Glass Morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Elegant Gradients */
+.elegant-gradient {
+  background: linear-gradient(135deg, 
+    hsl(199, 89%, 48%) 0%, 
+    hsl(199, 89%, 58%) 25%, 
+    hsl(262, 100%, 65%) 50%, 
+    hsl(262, 100%, 75%) 75%, 
+    hsl(199, 89%, 48%) 100%);
+  background-size: 400% 400%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.elegant-gradient-text {
+  background: linear-gradient(135deg, 
+    hsl(199, 89%, 58%) 0%, 
+    hsl(262, 100%, 75%) 50%, 
+    hsl(199, 89%, 58%) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* Enhanced Interactive Elements */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Line clamp utility */
-.line-clamp-1 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
-.line-clamp-2 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.hover-glow {
+  transition: all 0.3s ease;
 }
 
-.line-clamp-3 {
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.4);
+  transform: scale(1.02);
+}
+
+/* Elegant Button Styles */
+.btn-elegant {
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
   overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+}
+
+.btn-elegant::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-elegant:hover::before {
+  left: 100%;
+}
+
+.btn-elegant:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+}
+
+/* Elegant Card Styles */
+.card-elegant {
+  background: var(--gradient-surface);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-elegant::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.card-elegant:hover::before {
+  transform: scaleX(1);
+}
+
+.card-elegant:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Floating Animation */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-delay-1 {
+  animation-delay: 0s;
+}
+
+.float-delay-2 {
+  animation-delay: 1s;
+}
+
+.float-delay-3 {
+  animation-delay: 2s;
+}
+
+/* Pulse Glow */
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Shimmer Effect */
+.shimmer {
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Morphing Border */
+.morphing-border {
+  animation: morphing-border 8s ease-in-out infinite;
+}
+
+/* Staggered Animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Elegant Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-secondary);
+}
+
+/* Enhanced Focus States */
+.focus-elegant:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+  border-color: hsl(199, 89%, 48%);
+}
+
+/* Elegant Loading States */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    hsl(var(--muted)) 25%, 
+    hsl(var(--accent)) 50%, 
+    hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Elegant Typography */
+.text-elegant {
+  color: hsl(var(--foreground));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-elegant-light {
+  color: hsl(var(--muted-foreground));
+  font-weight: 400;
+}
+
+/* Elegant Spacing */
+.space-elegant > * + * {
+  margin-top: 1.5rem;
+}
+
+/* Elegant Shadows */
+.shadow-elegant {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-elegant-lg {
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-elegant-xl {
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
