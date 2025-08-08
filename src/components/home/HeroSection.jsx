@@ -55,17 +55,6 @@ const HeroSection = () => {
         className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
         style={{ y: springY, opacity: springOpacity, scale }}
       >
-        {/* Badge */}
-        <motion.div
-          className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-400/15 to-purple-500/15 backdrop-blur-md rounded-full border border-blue-400/20 mb-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <Sparkles className="w-5 h-5 text-blue-400" />
-          <span className="text-blue-400 font-semibold text-sm">Discover Amazing Prints</span>
-        </motion.div>
-
         {/* Main Title */}
         <motion.h1
           className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-8 leading-tight"
@@ -103,15 +92,13 @@ const HeroSection = () => {
             <input
               type="text"
               placeholder="Search for ocean prints, urban art, mountain scenes..."
-              className="w-full pl-16 pr-32 py-5 bg-white/8 backdrop-blur-md border border-white/15 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400/50 transition-all duration-300 text-lg hover:bg-white/12"
+              className="w-full pl-16 pr-32 py-5 bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400/50 transition-all duration-300 text-lg hover:bg-white/8"
             />
-            <motion.button
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 px-8 py-3 bg-gradient-to-r from-blue-400 to-purple-500 text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 px-8 py-3 bg-gradient-to-r from-blue-400 to-purple-500 text-white font-semibold rounded-xl shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
             >
               Search
-            </motion.button>
+            </button>
           </div>
         </motion.div>
 
@@ -124,7 +111,7 @@ const HeroSection = () => {
         >
           <motion.button
             className="group px-10 py-4 bg-gradient-to-r from-blue-400 to-purple-500 text-white font-bold rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center space-x-3"
-            whileHover={{ scale: 1.05, y: -2 }}
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             <span>Explore Prints</span>
@@ -133,7 +120,7 @@ const HeroSection = () => {
           
           <motion.button
             className="px-10 py-4 bg-white/8 backdrop-blur-md border border-white/20 text-white font-semibold rounded-2xl hover:bg-white/12 transition-all duration-300 flex items-center space-x-3"
-            whileHover={{ scale: 1.05, y: -2 }}
+            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             <Download className="w-5 h-5" />
@@ -160,7 +147,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.8 + index * 0.1 }}
-              whileHover={{ scale: 1.05, y: -5 }}
+              whileHover={{ scale: 1.05 }}
             >
               <div className="flex justify-center mb-3">
                 <stat.icon className="w-8 h-8 text-blue-400" />
@@ -172,25 +159,6 @@ const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2 }}
-      >
-        <motion.div
-          className="w-6 h-10 border-2 border-blue-400/30 rounded-full flex justify-center"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <motion.div
-            className="w-1 h-3 bg-blue-400 rounded-full mt-2"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

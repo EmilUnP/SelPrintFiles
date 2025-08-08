@@ -73,19 +73,9 @@ const CreatorStream = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <motion.div
-            className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-400/15 to-purple-500/15 backdrop-blur-md rounded-full border border-blue-400/20 mb-6"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <Sparkles className="w-5 h-5 text-blue-400" />
-            <span className="text-blue-400 font-semibold text-sm">Creator Spotlight</span>
-          </motion.div>
 
           <motion.h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
@@ -96,14 +86,14 @@ const CreatorStream = () => {
           </motion.h2>
 
           <motion.p
-            className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+            className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             viewport={{ once: true }}
           >
             Meet the talented creators behind our most popular prints. 
-            Discover their stories, explore their collections, and find your next favorite artist.
+            Discover their stories and explore their unique artistic vision.
           </motion.p>
         </motion.div>
 

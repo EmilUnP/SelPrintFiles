@@ -45,7 +45,7 @@ const categories = [
 
 export default function CategoryGrid() {
   return (
-    <section className="py-32 px-4 sm:px-6 lg:px-8 relative">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 relative">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -68,24 +68,14 @@ export default function CategoryGrid() {
 
       <div className="max-w-screen-xl mx-auto relative">
         <motion.div 
-          className="text-center mb-20"
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <motion.div
-            className="inline-flex items-center space-x-2 bg-gradient-to-r from-violet-500/20 to-pink-500/20 px-6 py-3 rounded-full border border-violet-500/30 mb-6 backdrop-blur-sm"
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ delay: 0.2, type: "spring" }}
-            viewport={{ once: true }}
-          >
-            <Sparkles className="w-5 h-5 text-violet-400" />
-            <span className="text-sm font-semibold text-gray-200">Popular Collections</span>
-          </motion.div>
-          
-          <h2 className="text-5xl sm:text-7xl font-black text-white mb-6 tracking-tight leading-none">
+
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight leading-tight">
             <motion.span 
               className="block"
               whileHover={{ scale: 1.05 }}
@@ -94,21 +84,23 @@ export default function CategoryGrid() {
               Creative
             </motion.span>
             <motion.span 
-              className="block kinetic-gradient-text"
+              className="block elegant-gradient-text"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
             >
               Dimensions
             </motion.span>
           </h2>
-          <motion.p 
-            className="text-xl text-gray-200 max-w-2xl mx-auto font-medium"
-            initial={{ opacity: 0, y: 20 }}
+          
+          <motion.p
+            className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+            transition={{ delay: 0.4 }}
             viewport={{ once: true }}
           >
-            Step through portals to curated universes of creativity. Each category is a gateway to infinite possibilities.
+            Explore our curated collections of premium print files. 
+            From wall art to planners, find everything you need to create something extraordinary.
           </motion.p>
         </motion.div>
 

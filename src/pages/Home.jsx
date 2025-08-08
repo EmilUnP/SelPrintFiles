@@ -9,8 +9,8 @@ const Home = () => {
     <div className="relative">
       <HeroSection />
       <CategoryGrid />
-      <CreatorStream />
       <FeaturedProducts />
+      <CreatorStream />
     </div>
   );
 };
